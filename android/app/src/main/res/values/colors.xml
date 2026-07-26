@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Azul da marca Bico Já (#1652F0) — mesmo tom usado no gradiente
+         da SplashScreen em Flutter, para o fundo nativo do launch
+         combinar antes do primeiro frame ser desenhado. -->
+    <color name="launch_background_color">#1652F0</color>
+</resources>

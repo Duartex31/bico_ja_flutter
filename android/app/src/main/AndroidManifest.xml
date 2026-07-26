@@ -1,0 +1,69 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Necessário para carregar as fotos de prestadores (Unsplash) e,
+         futuramente, para consumir a API real. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Módulo de Localização (Sprint V3) — permissão de localização
+         precisa e aproximada. `ACCESS_BACKGROUND_LOCATION` NÃO foi
+         adicionada nesta fase (só necessária para rastreamento em
+         segundo plano, fora do escopo atual — ver nota em
+         `location_repository.dart` sobre rastreamento em tempo real). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:label="Bico Já"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+
+        <!-- Chave da API do Google Maps — OBRIGATÓRIO substituir pela
+             chave real do projeto no Google Cloud Console (com a "Maps
+             SDK for Android" ativada) antes de rodar em um dispositivo
+             de verdade. Sem uma chave válida aqui, o mapa aparece como
+             uma grade cinza (não é um erro de código). -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_GOOGLE_MAPS_API_KEY_HERE" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Especifica um tema Android a aplicar nesta Activity acima do
+                 tema normal do Flutter enquanto o processo Flutter ainda
+                 está inicializando. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Não precisa ser especificado ao usar o embedding v2. -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+
+    <!-- Permite ao app verificar/abrir o discador nativo (botão "Ligar"
+         no perfil do prestador, via url_launcher com URI `tel:`).
+         Sem isso, a partir do Android 11 (API 30) o sistema pode ocultar
+         o app de discador dos resultados de consulta de pacotes. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="tel" />
+        </intent>
+    </queries>
+</manifest>

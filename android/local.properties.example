@@ -1,0 +1,9 @@
+# Copie este arquivo para "local.properties" (sem o .example) e ajuste
+# o caminho para a sua instalação do Flutter SDK. Este arquivo é
+# específico de cada máquina — não deve ser commitado (já está no
+# .gitignore).
+#
+# sdk.dir=/caminho/para/Android/sdk        (opcional; o Flutter geralmente detecta sozinho)
+flutter.sdk=/caminho/para/o/flutter
+flutter.versionName=0.1.0
+flutter.versionCode=1

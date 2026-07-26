@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fundo nativo exibido por uma fração de segundo antes do primeiro
+     frame do Flutter (nossa SplashScreen) ser desenhado. Usa o azul da
+     marca (#1652F0) para não haver um "flash" branco antes do gradiente
+     da splash real. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/launch_background_color" />
+</layer-list>

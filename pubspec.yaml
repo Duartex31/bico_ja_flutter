@@ -1,0 +1,82 @@
+name: bico_ja
+description: "Bico Já — app de contratação de serviços (conversão Figma Make → Flutter)"
+publish_to: "none"
+version: 0.1.0
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Suporte multi-idioma (Configurações → Idioma). Habilita a tradução
+  # nativa dos widgets Material/Cupertino (calendário, botões padrão,
+  # etc.) para o idioma escolhido.
+  flutter_localizations:
+    sdk: flutter
+
+  # Tipografia (Plus Jakarta Sans, igual ao design original)
+  google_fonts: ^6.2.1
+
+  # Ícones — equivalentes ao lucide-react usado no design original
+  lucide_icons_flutter: ^3.0.5
+
+  # Gerenciamento de estado (substitui os useState do App.tsx)
+  flutter_riverpod: ^2.6.1
+
+  # Navegação (substitui o switch(screen) manual do App.tsx)
+  go_router: ^14.6.2
+
+  # Persistência local simples (sessão de login, "já viu onboarding")
+  shared_preferences: ^2.3.3
+
+  # Imagens de rede com cache (equivalente ao <img src="unsplash..."/>)
+  cached_network_image: ^3.4.1
+
+  # Abrir o discador nativo do celular (botão "Ligar" no perfil do prestador)
+  url_launcher: ^6.3.1
+
+  # Compartilhamento nativo (botão "Compartilhar Perfil" — Sprint V4.2)
+  share_plus: ^10.1.4
+
+  # Selecionar/trocar a foto de perfil (Fase 1 da V2)
+  image_picker: ^1.1.2
+
+  # ── Módulo de Localização (Sprint V3 — Google Maps) ──
+  # GPS / permissão / localização atual:
+  geolocator: ^13.0.2
+  # Endereço ↔ coordenadas (geocodificação reversa: lat/lng → bairro/cidade):
+  geocoding: ^3.0.0
+  # Mapa completo, marcadores de prestadores, área de atendimento:
+  google_maps_flutter: ^2.10.0
+
+  # ── Preparado para as fases futuras (ainda não usados) ──
+  # Cadastro/login:
+  # firebase_core: ^3.8.0
+  # firebase_auth: ^5.3.3
+  # google_maps_flutter: ^2.10.0
+  # Chat em tempo real:
+  # cloud_firestore: ^5.5.0
+  # Pagamentos:
+  # Notificações push:
+  # firebase_messaging: ^15.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # Quando integrarmos a API real (Fase 2), considere adicionar:
+  # build_runner, freezed, json_serializable — por ora os modelos são
+  # classes Dart simples e imutáveis, sem geração de código.
+
+flutter:
+  uses-material-design: true
+
+  # fonts: (usaremos google_fonts em runtime; se preferir empacotar localmente,
+  # baixe a família "Plus Jakarta Sans" e declare aqui)
+
+  # assets:
+  #   - assets/images/
